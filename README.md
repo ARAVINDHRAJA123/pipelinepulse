@@ -62,3 +62,18 @@ Built by [Aravindhraja R](https://github.com/ARAVINDHRAJA123) · pairs with
 [Data Quality Agent](https://github.com/ARAVINDHRAJA123/data-quality-agent) (deep root-cause
 investigation once PipelinePulse tells you *which* dbt test to look at) and
 [BigQuery Cost Sentinel](https://github.com/ARAVINDHRAJA123/bq-cost-sentinel).
+
+---
+
+## CI / JSON Mode & Agent Skill
+
+```bash
+pulse --dbt-results target/run_results.json --skip-bigquery --format json
+pulse --dbt-results target/run_results.json --skip-bigquery --fail-on-issues
+```
+
+Includes `AGENTS.md` and `.github/skills/pipelinepulse/SKILL.md`.
+
+## License
+
+[MIT](LICENSE)
