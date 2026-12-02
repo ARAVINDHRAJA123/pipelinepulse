@@ -20,6 +20,11 @@ class Issue:
     title: str
     detail: str
     timestamp: datetime | None = None
+    source_error: bool = False  # True when the source itself could not be checked
+
+
+class SourceError(Exception):
+    """A source exists but could not be read (e.g. malformed run_results.json)."""
 
 
 def from_dbt_run_results(path: str) -> list[Issue]:
@@ -27,8 +32,11 @@ def from_dbt_run_results(path: str) -> list[Issue]:
     `dbt build`/`dbt test` run) for failed tests and models."""
     if not os.path.exists(path):
         return []
-    with open(path, encoding="utf-8") as f:
-        data = json.load(f)
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError) as e:
+        raise SourceError(f"Could not read dbt results {path}: {e}") from e
 
     issues = []
     for r in data.get("results", []):
@@ -81,7 +89,7 @@ def from_bigquery_jobs(project: str | None = None, window_days: int = 1) -> list
     except Exception as e:
         return [Issue(source="bigquery", severity="low",
                        title="Could not check BigQuery job history",
-                       detail=f"{type(e).__name__}: {e}")]
+                       detail=f"{type(e).__name__}: {e}", source_error=True)]
 
 
 def from_airflow_log_dir(path: str) -> list[Issue]:

@@ -8,8 +8,8 @@ Unified read-only data-pipeline triage CLI across dbt `run_results.json`, BigQue
 
 ## Entry Points
 - **CLI (Markdown or JSON):** `pulse --dbt-results target/run_results.json --skip-bigquery --format json`.
-- **CI Failure Gate:** `pulse --dbt-results target/run_results.json --skip-bigquery --fail-on-issues` (exits `1` if issues are found).
-- **Skill Playbook:** `.github/skills/pipelinepulse/SKILL.md`.
+- **CI Failure Gate:** `pulse --dbt-results target/run_results.json --skip-bigquery --fail-on-issues` (exits `1` if issues are found, `2` if a source could not be read or checked).
+- **Skill Playbook:** `.github/skills/pipelinepulse/SKILL.md`, mirrored to `.claude/skills/` (Claude Code) and `.agents/skills/` (Codex). Keep the three copies identical.
 
 ## Verification
 ```bash
