@@ -74,7 +74,7 @@ pulse --dbt-results target/run_results.json --skip-bigquery --fail-on-issues
 
 Exit codes: `0` OK, `1` issues found (with `--fail-on-issues`), `2` a source could not be read or checked (missing or malformed path, BigQuery unreachable).
 
-Includes `AGENTS.md` and `.github/skills/pipelinepulse/SKILL.md`.
+Includes `AGENTS.md` and `.github/skills/pipelinepulse/SKILL.md` (mirrored to `.claude/skills/` and `.agents/skills/` so Claude Code and Codex load it too).
 
 ## License
 
